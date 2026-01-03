@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Workshop</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #000;
+    color: #00ffea;
+    overflow-x: hidden;
+}
+
+/* Typing Effect */
+#typing {
+    font-size: 1.2rem;
+    color: #7affff;
+    text-shadow: 0 0 10px cyan;
+    width: 90%;
+    margin: 0 auto;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 2px solid #00ffee;
+    animation: typing 4s steps(40), blink .5s infinite step-end alternate;
+}
+@keyframes typing { from { width: 0 } }
+@keyframes blink { 50% { border-color: transparent } }
+
+/* Header 3D */
+#main-header {
+    text-align: center;
+    padding: 40px;
+    background: rgba(0,255,230,0.1);
+    border-radius: 15px;
+    margin: 20px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 25px #00ffee;
+    animation: headerFloat 4s infinite alternate ease-in-out;
+}
+@keyframes headerFloat {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-10px); }
+}
+.tagline { color: #9affff; text-shadow: 0 0 10px #00ffee; }
+
+/* Section Styling */
+.event-section {
+    margin: 30px;
+    padding: 25px;
+    border-radius: 15px;
+    background: rgba(0, 255, 200, 0.12);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px cyan inset;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeUp 1s forwards;
+    animation-delay: 1.2s;
+}
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+/* Expandable Box */
+#extra-info {
+    display: none;
+    margin-top: 15px;
+    padding: 15px;
+    background: rgba(0,255,255,0.1);
+    border-left: 4px solid #00ffee;
+    border-radius: 8px;
+    animation: fade .5s ease-in;
+}
+#deep-info {
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(0,255,255,0.07);
+    border-radius: 12px;
+    border-left: 5px solid cyan;
+    box-shadow: 0 0 15px #00ffee inset;
+    animation: fade .8s ease-in;
+}
+#deep-info h3 { color: #7affff; text-shadow: 0 0 10px cyan; }
+@keyframes fade { from { opacity:0; } to { opacity:1; } }
+
+/* Buttons */
+button, a {
+    cursor: pointer;
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    background: #00ffee;
+    color: black;
+    box-shadow: 0 0 20px cyan;
+    transition: 0.3s;
+}
+button:hover, a:hover { transform: scale(1.1); box-shadow: 0 0 30px #00ffee; }
+button:active { transform: scale(0.95); }
+
+/* Video Styling */
+.video-container {
+    margin-top: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+.video-container iframe {
+    width: 320px;
+    height: 180px;
+    border: 3px solid cyan;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #00ffee;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.video-container iframe:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px #00ffee;
+}
+
+/* Tabs for Interactive Sections */
+.tab-buttons { display: flex; gap: 15px; margin-top: 20px; justify-content: center; flex-wrap: wrap; }
+.tab-buttons button { background: rgba(0,255,230,0.2); color: #00ffee; }
+.tab-buttons button.active { background: #00ffee; color: black; }
+.tab-content { display: none; padding: 15px; margin-top: 10px; background: rgba(0,255,255,0.08); border-radius: 10px; box-shadow: 0 0 15px cyan inset; }
+.tab-content.active { display: block; }
+
+</style>
+</head>
+<body>
+
+<header id="main-header">
+    <h1>AI Workshop</h1>
+    <p id="typing">Explore the world of Artificial Intelligence...</p>
+    <p class="tagline">Learn. Innovate. Create.</p>
+</header>
+
+<section class="event-section">
+<h2>Workshop Overview</h2>
+<p>This workshop covers Machine Learning, Neural Networks, and real-world AI applications.</p>
+
+<!-- Interactive Expand Button -->
+<button onclick="toggleInfo()">Click to See Highlights</button>
+<div id="extra-info">
+    <p>✔ Hands-on Python Activities</p>
+    <p>✔ Train your own ML Model</p>
+    <p>✔ Understand Neural Networks visually</p>
+    <p>✔ Certificate Provided</p>
+</div>
+
+<!-- Tabs -->
+<div class="tab-buttons">
+    <button class="tab-btn active" onclick="openTab(event,'intro')">Introduction</button>
+    <button class="tab-btn" onclick="openTab(event,'ml')">Machine Learning</button>
+    <button class="tab-btn" onclick="openTab(event,'nn')">Neural Networks</button>
+</div>
+
+<div id="intro" class="tab-content active">
+    <h3>Introduction to AI</h3>
+    <p>Learn the fundamentals of Artificial Intelligence, real-world applications, and future possibilities.</p>
+</div>
+<div id="ml" class="tab-content">
+    <h3>Machine Learning</h3>
+    <p>Hands-on ML exercises, supervised/unsupervised learning, and building predictive models.</p>
+</div>
+<div id="nn" class="tab-content">
+    <h3>Neural Networks</h3>
+    <p>Build a simple neural network using Python frameworks and visualize learning processes.</p>
+</div>
+
+<!-- Embedded Videos -->
+<h3>Watch & Learn</h3>
+<div class="video-container">
+    <iframe src="https://www.youtube.com/embed/aircAruvnKk" title="ML Intro Video" allowfullscreen></iframe>
+    <iframe src="https://www.youtube.com/embed/wojGwDgO8OI" title="Neural Networks Explained" allowfullscreen></iframe>
+    <iframe src="https://www.youtube.com/embed/5tvmMX8r_OM" title="AI Applications" allowfullscreen></iframe>
+</div>
+
+<!-- Deep Explanation -->
+<div id="deep-info">
+<h3>🔍 Deep Workshop Explanation</h3>
+<p><strong>Introduction:</strong> Learn AI fundamentals, types, and real-life applications like ChatGPT, Google Assistant, and self-driving cars.</p>
+<p><strong>Machine Learning:</strong> Supervised, unsupervised, and reinforcement learning with real-world examples.</p>
+<p><strong>Neural Networks:</strong> Layers, activation, backpropagation, deep learning applications.</p>
+<p><strong>Hands-On Projects:</strong> ML classifier, neural networks, mini-chatbot, sentiment analyzer, image classifier.</p>
+<p><strong>Tools:</strong> Python, Pandas, NumPy, scikit-learn, TensorFlow, Keras, Google Colab.</p>
+<p><strong>Career Path:</strong> AI roles, roadmap, and resources for further learning.</p>
+</div>
+
+<br><br>
+<a href="indes.html">⬅ Back to Home</a>
+</section>
+
+<script>
+function toggleInfo() {
+    var box = document.getElementById("extra-info");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+// Tabs Functionality
+function openTab(evt, tabName) {
+    var i, tabcontent, tabbuttons;
+    tabcontent = document.getElementsByClassName("tab-content");
+    for(i=0;i<tabcontent.length;i++){ tabcontent[i].classList.remove("active"); }
+    tabbuttons = document.getElementsByClassName("tab-btn");
+    for(i=0;i<tabbuttons.length;i++){ tabbuttons[i].classList.remove("active"); }
+    document.getElementById(tabName).classList.add("active");
+    evt.currentTarget.classList.add("active");
+}
+</script>
+
+</body>
+</html>

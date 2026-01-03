@@ -1,0 +1,179 @@
+/* ================================
+   🔥 ANIMATED NEON BACKGROUND
+================================ */
+.animated-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -2;
+    background: linear-gradient(45deg, #1a0000, #3a0000, #900000, #ff0000);
+    background-size: 300% 300%;
+    animation: bgMove 10s infinite alternate ease-in-out;
+}
+
+@keyframes bgMove {
+    0% { background-position: left; }
+    100% { background-position: right; }
+}
+
+/* 🔥 Neon Laser Lines */
+.laser-line {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 2px;
+    background: red;
+    animation: slide 4s linear infinite;
+    z-index: -1;
+    box-shadow: 0 0 20px red;
+}
+
+@keyframes slide {
+    from { top: 0; }
+    to { top: 100%; }
+}
+
+.laser-line2 {
+    position: fixed;
+    right: 0;
+    width: 2px;
+    height: 100%;
+    background: red;
+    animation: slide2 5s linear infinite;
+    z-index: -1;
+    box-shadow: 0 0 20px red;
+}
+
+@keyframes slide2 {
+    from { right: 0; }
+    to { right: 100%; }
+}
+
+/* ================================
+   🔥 BODY STYLE 
+================================ */
+body {
+    margin: 0;
+    padding: 20px;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ================================
+   🔥 NEON CURSOR 
+================================ */
+.cursor {
+    position: fixed;
+    width: 18px;
+    height: 18px;
+    border: 3px solid red;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 999;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 15px red, 0 0 30px #ff0044;
+}
+
+/* ================================
+   🔥 HEADER 3D NEON TEXT
+================================ */
+#main-header {
+    text-align: center;
+    padding: 50px;
+}
+
+.glow-title {
+    font-size: 2.5rem;
+    text-shadow: 0 0 10px red, 0 0 30px #ff0040, 0 0 60px red;
+    transform: perspective(700px) rotateX(12deg);
+}
+
+.tagline {
+    font-size: 1.2rem;
+    color: #ff5577;
+    text-shadow: 0 0 10px red;
+}
+
+/* ================================
+   🔥 GLASSMORPHIC SECTIONS
+================================ */
+.event-section {
+    background: rgba(255, 0, 0, 0.15);
+    padding: 20px;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 0, 0, 0.4);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+}
+
+/* ================================
+   🔥 RED NEON FLIP CARDS 
+================================ */
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.card {
+    width: 200px;
+    height: 220px;
+    perspective: 1000px;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    transition: transform .8s;
+    transform-style: preserve-3d;
+}
+
+.card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Front & Back */
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Front */
+.card-front {
+    background: rgba(255, 0, 0, 0.25);
+    border: 1px solid red;
+    text-shadow: 0 0 10px red;
+    font-size: 1.3rem;
+    box-shadow: 0 0 20px red;
+}
+
+/* Back */
+.card-back {
+    background: rgba(0, 0, 0, 0.7);
+    transform: rotateY(180deg);
+}
+
+/* Button */
+.btn-red {
+    background: #ff0033;
+    padding: 10px 22px;
+    border-radius: 10px;
+    color: black;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 0 15px red;
+    transition: .2s;
+}
+
+.btn-red:hover {
+    background: #ff3355;
+    box-shadow: 0 0 25px red;
+}

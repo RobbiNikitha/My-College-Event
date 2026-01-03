@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coding Competition</title>
+<style>
+body { margin:0; font-family:'Poppins',sans-serif; background:#000; color:#00ffee; overflow-x:hidden; }
+
+/* Header 3D */
+#main-header {
+    text-align:center;
+    padding:40px;
+    background: rgba(0,255,230,0.1);
+    border-radius:15px;
+    margin:20px;
+    backdrop-filter:blur(8px);
+    box-shadow:0 0 25px #00ffee;
+    animation:headerFloat 4s infinite alternate ease-in-out;
+}
+@keyframes headerFloat { from{transform:translateY(0px);} to{transform:translateY(-10px);} }
+.tagline { color:#9affff; text-shadow:0 0 10px #00ffee; }
+
+/* Sections */
+.event-section {
+    margin:30px;
+    padding:25px;
+    border-radius:15px;
+    background: rgba(0,255,200,0.12);
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 20px cyan inset;
+}
+
+/* Buttons */
+button, a { cursor:pointer; padding:12px 25px; font-size:1.1rem; font-weight:bold; border:none; border-radius:10px; background:#00ffee; color:black; box-shadow:0 0 20px cyan; transition:0.3s; }
+button:hover,a:hover { transform:scale(1.1); box-shadow:0 0 30px #00ffee; }
+button:active { transform: scale(0.95); }
+
+/* Expandable Highlights */
+#extra-info { display:none; margin-top:15px; padding:15px; background:rgba(0,255,255,0.1); border-left:4px solid #00ffee; border-radius:8px; }
+
+/* Tabs */
+.tab-buttons { display:flex; gap:15px; margin-top:20px; justify-content:center; flex-wrap:wrap; }
+.tab-buttons button { background: rgba(0,255,230,0.2); color:#00ffee; }
+.tab-buttons button.active { background:#00ffee; color:black; }
+.tab-content { display:none; padding:15px; margin-top:10px; background:rgba(0,255,255,0.08); border-radius:10px; box-shadow:0 0 15px cyan inset; }
+.tab-content.active { display:block; }
+
+/* Video styling */
+.video-container { margin-top:25px; display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
+.video-container iframe { width:320px; height:180px; border:3px solid cyan; border-radius:10px; box-shadow:0 0 20px #00ffee; transition: transform 0.3s, box-shadow 0.3s; }
+.video-container iframe:hover { transform:scale(1.05); box-shadow:0 0 35px #00ffee; }
+
+</style>
+</head>
+<body>
+
+<header id="main-header">
+<h1>Coding Competition</h1>
+<p class="tagline">Code. Debug. Win.</p>
+</header>
+
+<section class="event-section">
+<h2>Competition Details</h2>
+<p>Test your programming skills in this exciting competition. Solve real-world problems using Python, Java, or C.</p>
+
+<!-- Expandable Highlights -->
+<button onclick="toggleInfo()">Click to See Highlights</button>
+<div id="extra-info">
+<p>✔ Solo & Team Participation Allowed</p>
+<p>✔ Time Limit: 2 hours</p>
+<p>✔ Top 3 winners receive certificates & prizes</p>
+<p>✔ Hands-on coding exercises</p>
+</div>
+
+<!-- Tabs -->
+<div class="tab-buttons">
+    <button class="tab-btn active" onclick="openTab(event,'rules')">Rules</button>
+    <button class="tab-btn" onclick="openTab(event,'topics')">Topics</button>
+</div>
+
+<div id="rules" class="tab-content active">
+<h3>Competition Rules</h3>
+<ul>
+<li>Each participant must register online</li>
+<li>Plagiarism is strictly prohibited</li>
+<li>Follow time constraints for challenges</li>
+<li>Participants must submit code on platform</li>
+</ul>
+</div>
+
+<div id="topics" class="tab-content">
+<h3>Competition Topics</h3>
+<ul>
+<li>Python Programming</li>
+<li>Java Fundamentals</li>
+<li>Data Structures & Algorithms</li>
+<li>Problem-solving challenges</li>
+</ul>
+</div>
+
+<!-- Embedded Videos -->
+<h3>Watch & Learn</h3>
+<div class="video-container">
+<iframe src="https://www.youtube.com/embed/_P7X8tMplsw" title="Python Basics" allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/8hly31xKli0" title="Algorithm Concepts" allowfullscreen></iframe>
+<iframe src="https://www.youtube.com/embed/ndhZVxkPIs0" title="Coding Tips" allowfullscreen></iframe>
+</div>
+
+<br><br>
+<a href="indes.html">⬅ Back to Home</a>
+</section>
+
+<script>
+function toggleInfo() {
+    var box=document.getElementById("extra-info");
+    box.style.display = box.style.display==="block"?"none":"block";
+}
+
+// Tabs
+function openTab(evt, tabName) {
+    var i, tabcontent, tabbuttons;
+    tabcontent=document.getElementsByClassName("tab-content");
+    for(i=0;i<tabcontent.length;i++){tabcontent[i].classList.remove("active");}
+    tabbuttons=document.getElementsByClassName("tab-btn");
+    for(i=0;i<tabbuttons.length;i++){tabbuttons[i].classList.remove("active");}
+    document.getElementById(tabName).classList.add("active");
+    evt.currentTarget.classList.add("active");
+}
+</script>
+
+</body>
+</html>

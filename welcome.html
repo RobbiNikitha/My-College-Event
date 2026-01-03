@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome | Tech Symposium 2026</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #000;
+    color: #0ff;
+    text-align: center;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#username {
+    padding: 12px 20px;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#submitBtn {
+    padding: 12px 25px;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    border: none;
+    background: #0ff;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px #0ff;
+}
+
+#submitBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px #0ff;
+}
+
+#welcomeMessage {
+    font-size: 2.5rem;
+    color: #0ff;
+    margin-top: 30px;
+    opacity: 0;
+    transform: scale(0.8);
+    text-shadow: 0 0 10px #0ff, 0 0 20px #0ff, 0 0 30px #0ff;
+}
+
+.showMessage {
+    animation: flickerScale 2s ease-in-out forwards;
+    opacity: 1;
+}
+
+@keyframes flickerScale {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity:1; transform: scale(1);}
+    20%, 24%, 55% { opacity:0.5; transform: scale(1.1);}
+}
+
+#floatingEmoji {
+    font-size: 60px;
+    animation: floatEmoji 2s infinite ease-in-out;
+    margin-top: 20px;
+    display: none;
+}
+
+@keyframes floatEmoji {
+    0% { transform: translateY(0); opacity:1; }
+    50% { transform: translateY(-15px); opacity:0.6; }
+    100% { transform: translateY(0); opacity:1; }
+}
+
+/* Background neon */
+.animated-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(45deg, #001a1a, #003333, #006666, #00ffff);
+    background-size: 300% 300%;
+    animation: bgMove 10s infinite alternate ease-in-out;
+    z-index: -2;
+}
+@keyframes bgMove { 0% { background-position: left; } 100% { background-position: right; } }
+
+.laser-line { position: fixed; top: 0; left: 0; width: 100%; height: 2px; background: #0ff; animation: slide 4s linear infinite; z-index: -1; box-shadow:0 0 20px #0ff; }
+@keyframes slide { 0% {top:0;} 100%{top:100%;} }
+
+.laser-line2 { position: fixed; right:0; width:2px; height:100%; background:#0ff; animation: slide2 5s linear infinite; z-index:-1; box-shadow:0 0 20px #0ff; }
+@keyframes slide2 { 0%{right:0;} 100%{right:100%;} }
+
+</style>
+</head>
+<body>
+
+<div class="animated-bg"></div>
+<div class="laser-line"></div>
+<div class="laser-line2"></div>
+
+<h2>Enter Your Name</h2>
+
+<input type="text" id="username" placeholder="Enter your name">
+<button id="submitBtn" onclick="speakName()">Submit</button>
+
+<div id="welcomeMessage"></div>
+<div id="floatingEmoji">👋✨</div>
+
+<script>
+function speakName() {
+    var name = document.getElementById("username").value.trim();
+    if(name === "") { alert("Please enter your name!"); return; }
+
+    // Save name in localStorage
+    localStorage.setItem("username", name);
+
+    // Show animated message
+    var msgDiv = document.getElementById("welcomeMessage");
+    msgDiv.textContent = `Hi ${name}, Welcome!`;
+    msgDiv.classList.add("showMessage");
+
+    // Show emoji
+    document.getElementById("floatingEmoji").style.display = "block";
+
+    // Speak
+    var msg = new SpeechSynthesisUtterance(`Hi ${name}, Welcome!`);
+    window.speechSynthesis.speak(msg);
+
+    // Redirect after audio ends
+    msg.onend = function() {
+        window.location.href = "indes.html";
+    };
+}
+</script>
+
+</body>
+</html>

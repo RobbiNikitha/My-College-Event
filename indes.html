@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Symposium 2026</title>
+
+<!-- OLD STYLE FILE -->
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* ----------- WELCOME SCREEN OLD STYLE ----------- */
+#welcomeScreen {
+    position: fixed;
+    top:0; left:0;
+    width:100%;
+    height:100%;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:100;
+    color:#0ff;
+    font-family:'Poppins',sans-serif;
+}
+#welcomeInput {
+    padding:12px 20px;
+    font-size:1.2rem;
+    border-radius:10px;
+    border:none;
+    margin-bottom:20px;
+    text-align:center;
+}
+#startBtn {
+    padding:12px 25px;
+    font-size:1.2rem;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+    background:#0ff;
+    color:black;
+    font-weight:bold;
+    box-shadow:0 0 20px #0ff;
+}
+#welcomeMessage {
+    font-size:3rem;
+    color:#0ff;
+    opacity:0;
+    transform:scale(0.8);
+    text-align:center;
+}
+@keyframes flicker {
+    0%, 50%, 100% { opacity:1; }
+    25%, 75% { opacity:0.4; }
+}
+.showMessage {
+    animation: flicker 2s forwards;
+}
+.fadeOut {
+    animation: fadeOutAnim 1.3s forwards;
+}
+@keyframes fadeOutAnim {
+    100% { opacity:0; transform:scale(1.3); }
+}
+#mainContent { display:none; }
+
+/* ----------- FLOATING EMOJI ----------- */
+#floatingEmoji {
+    font-size: 60px;
+    display: none;
+    animation: floatEmoji 2s infinite ease-in-out;
+    margin-top: 20px;
+}
+@keyframes floatEmoji {
+    0% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(-15px); opacity: 0.6; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* ----------- NAME DISPLAY TOP-RIGHT ----------- */
+#userNameDisplay {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    font-size: 1.2rem;
+    color: #0ff;
+    text-shadow: 0 0 10px #0ff, 0 0 20px #0ff;
+    z-index: 200;
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="welcomeAudio">
+    <source src="welcome.mp3" type="audio/mpeg">
+</audio>
+
+<!-- WELCOME SCREEN -->
+<div id="welcomeScreen">
+    <h2>Enter Your Name</h2>
+    <input type="text" id="welcomeInput" placeholder="Your Name">
+    <button id="startBtn">Start</button>
+
+    <div id="welcomeMessage"></div>
+    <div id="floatingEmoji">👋</div>
+</div>
+
+<!-- NAME DISPLAY TOP-RIGHT -->
+<div id="userNameDisplay"></div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent">
+
+    <div class="animated-bg"></div>
+    <div class="laser-line"></div>
+    <div class="laser-line2"></div>
+    <div class="cursor"></div>
+
+    <header id="main-header">
+        <h1 class="glow-title">Annual Tech Symposium 2026</h1>
+        <p class="tagline">Innovate. Create. Elevate.</p>
+    </header>
+
+    <section class="event-section">
+        <h2 class="section-title">About the Event</h2>
+        <p>Experience workshops, talks & interactive sessions.</p>
+    </section>
+
+    <section id="highlights">
+        <h2 class="section-title">Event Highlights</h2>
+
+        <div class="card-container">
+
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front"><h3>AI Workshop</h3></div>
+                    <div class="card-back"><a href="ai.html" class="btn-red">Open</a></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front"><h3>Coding</h3></div>
+                    <div class="card-back"><a href="coding.html" class="btn-red">Open</a></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front"><h3>Robotics</h3></div>
+                    <div class="card-back"><a href="robotics.html" class="btn-red">Open</a></div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+// SHOW WELCOME ONLY FIRST TIME
+window.onload = () => {
+    const storedName = localStorage.getItem("username");
+    if (localStorage.getItem("visitedBefore") === "yes") {
+        document.getElementById("welcomeScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+        if(storedName) document.getElementById("userNameDisplay").textContent = `Hi ${storedName}`;
+    }
+};
+
+document.getElementById("startBtn").addEventListener("click", () => {
+
+    let name = document.getElementById("welcomeInput").value.trim();
+    if (name === "") name = "Guest";
+
+    // SAVE NAME IN localStorage
+    localStorage.setItem("username", name);
+    localStorage.setItem("visitedBefore", "yes");
+
+    // SHOW WELCOME MESSAGE
+    const msg = document.getElementById("welcomeMessage");
+    msg.textContent = `Hi ${name}, Welcome!`;
+    msg.classList.add("showMessage");
+
+    // PLAY AUDIO
+    document.getElementById("welcomeAudio").play();
+
+    // SHOW EMOJI
+    setTimeout(() => {
+        document.getElementById("floatingEmoji").style.display = "block";
+    }, 500);
+
+    // FADE OUT WELCOME & SHOW MAIN CONTENT
+    setTimeout(() => {
+        document.getElementById("welcomeScreen").classList.add("fadeOut");
+        setTimeout(() => {
+            document.getElementById("welcomeScreen").style.display = "none";
+            document.getElementById("mainContent").style.display = "block";
+
+            // DISPLAY NAME TOP-RIGHT
+            document.getElementById("userNameDisplay").textContent = `Hi ${name}`;
+
+        }, 1300);
+    }, 2000);
+});
+
+// CURSOR EFFECT
+const cursor = document.querySelector(".cursor");
+document.addEventListener("mousemove",(e)=>{
+    cursor.style.left = e.clientX+"px";
+    cursor.style.top = e.clientY+"px";
+});
+</script>
+
+</body>
+</html>
